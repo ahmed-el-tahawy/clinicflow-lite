@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E7C66">
+<title>لوحة الدكتور — ClinicFlow</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#F5F7F9;color:#0E1B22;font-family:-apple-system,'Segoe UI',Roboto,'Noto Kufi Arabic',Tahoma,Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 96px}
+.wrap.dash{max-width:520px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;padding:0;color:inherit}
+
+.top{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:justify;justify-content:space-between;margin-bottom:14px}
+.brand{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+.logo{width:34px;height:34px;border-radius:12px;background:#0E7C66;color:#fff;display:inline-block;text-align:center;line-height:34px;font-size:20px;font-weight:700;margin-left:8px}
+.brand b{font-size:15px;letter-spacing:-.2px}
+.demo{background:#FEF3E2;color:#B54708;border:1px solid #F3D9AE;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700}
+
+.card{background:#fff;border:1px solid #E3E8EC;border-radius:20px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -16px rgba(16,24,40,.18);padding:18px}
+.doc{display:-webkit-box;display:flex;-webkit-box-align:start;align-items:flex-start}
+.avatar{width:54px;height:54px;border-radius:16px;background:#E7F4F0;color:#063A31;font-weight:700;font-size:18px;text-align:center;line-height:54px;margin-left:14px;-webkit-box-flex:0;flex:0 0 auto}
+.doc h1{margin:0;font-size:19px;line-height:1.25}
+.doc .sub{margin:4px 0 0;color:#0E7C66;font-weight:700;font-size:13px}
+.meta{margin-top:14px;font-size:13px;color:#5C6E75}
+.meta div{margin-top:8px}
+.meta .ic{display:inline-block;width:16px;color:#0E7C66;font-weight:700}
+h2.sec{font-size:15px;margin:22px 0 10px}
+
+.days{white-space:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px 4px}
+.day{display:inline-block;vertical-align:top;width:62px;text-align:center;border:1px solid #E3E8EC;background:#fff;border-radius:16px;padding:8px 0;margin-left:8px}
+.day .wd{display:block;font-size:11px;font-weight:700;color:#5C6E75}
+.day .dn{display:block;font-size:17px;font-weight:700;line-height:1.2}
+.day .mo{display:block;font-size:10px;color:#8A9AA0}
+.day.on{background:#0E7C66;border-color:#0E7C66}
+.day.on .wd,.day.on .mo{color:rgba(255,255,255,.78)}
+.day.on .dn{color:#fff}
+
+.slots{margin:0 -4px}
+.slot{display:inline-block;width:31.5%;margin:4px 0.6%;border:1px solid #E3E8EC;background:#fff;border-radius:14px;height:44px;line-height:44px;text-align:center;font-weight:700;font-size:14px}
+.slot.on{background:#0E7C66;border-color:#0E7C66;color:#fff}
+.empty{text-align:center;padding:22px 10px}
+.empty b{display:block;font-size:14px}
+.empty span{color:#5C6E75;font-size:13px}
+
+.bar{position:fixed;right:0;left:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid #E3E8EC;padding:10px 16px 60px}
+.bar .in{max-width:480px;margin:0 auto;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+.bar .lbl{-webkit-box-flex:1;flex:1;min-width:0}
+.bar .lbl small{display:block;color:#5C6E75;font-size:11px;font-weight:700}
+.bar .lbl b{font-size:14px}
+.btn{display:inline-block;text-align:center;border-radius:14px;padding:12px 18px;font-weight:700;font-size:15px}
+.btn.p{background:#0E7C66;color:#fff}
+.btn.g{background:#fff;border:1px solid #E3E8EC;color:#0E1B22}
+.btn.wa{background:#25D366;color:#fff;display:block;width:100%;padding:14px}
+.btn.full{display:block;width:100%}
+
+.mask{position:fixed;top:0;right:0;left:0;bottom:0;background:rgba(14,27,34,.45);z-index:50}
+.sheet{position:fixed;right:0;left:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 18px 24px;z-index:51;max-width:480px;margin:0 auto;max-height:92%;overflow-y:auto}
+.sheet .grab{width:40px;height:5px;background:#E3E8EC;border-radius:3px;margin:0 auto 14px}
+.sheet h3{margin:0;font-size:17px}
+.sheet .hint{color:#5C6E75;font-size:13px;margin:6px 0 0}
+label{display:block;font-size:13px;font-weight:700;color:#5C6E75;margin:14px 0 6px}
+input,select,textarea{width:100%;border:1px solid #E3E8EC;border-radius:14px;padding:12px;font-size:15px;font-family:inherit;background:#fff;color:#0E1B22}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#0E7C66}
+textarea{min-height:64px;resize:none}
+.err{background:#FDECEA;color:#B42318;font-weight:700;font-size:13px;border-radius:12px;padding:9px 12px;margin-top:12px}
+.row{display:-webkit-box;display:flex;margin-top:12px}
+.row .btn{-webkit-box-flex:1;flex:1}
+.row .btn+.btn{margin-right:8px}
+.summary{background:#F5F7F9;border-radius:14px;padding:10px 14px;font-weight:700;font-size:13px;margin-top:14px}
+
+.ok{background:#0E7C66;color:#fff;border-radius:20px 20px 0 0;text-align:center;padding:26px 20px}
+.ok .tick{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.16);display:inline-block;line-height:54px;font-size:28px;font-weight:700}
+.ok h2{margin:10px 0 0;font-size:22px}
+.ok p{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.82)}
+.code{border:1px dashed #E3E8EC;background:#F5F7F9;border-radius:16px;text-align:center;padding:14px;margin:16px 0}
+.code small{display:block;font-size:11px;color:#5C6E75;font-weight:700}
+.code b{display:block;font-size:24px;letter-spacing:4px;margin-top:4px}
+.kv{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;font-size:14px;margin-top:10px}
+.kv span{color:#5C6E75}
+.kv b{text-align:left}
+
+.stats{display:-webkit-box;display:flex;margin:12px -4px 0}
+.stat{-webkit-box-flex:1;flex:1;margin:0 4px;background:#fff;border:1px solid #E3E8EC;border-radius:16px;text-align:center;padding:10px 4px}
+.stat b{display:block;font-size:20px;line-height:1.2}
+.stat span{font-size:11px;font-weight:700;color:#5C6E75}
+.datebar{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:justify;justify-content:space-between;background:#fff;border:1px solid #E3E8EC;border-radius:16px;padding:6px 8px;margin-top:14px}
+.datebar .nav{width:36px;height:36px;line-height:36px;text-align:center;font-size:18px;color:#5C6E75}
+.datebar .mid{text-align:center}
+.datebar .mid b{display:block;font-size:14px}
+.datebar .mid small{color:#0E7C66;font-size:11px;font-weight:700}
+
+.appt{background:#fff;border:1px solid #E3E8EC;border-radius:20px;box-shadow:0 1px 2px rgba(16,24,40,.04);padding:12px;margin-top:10px}
+.appt.dim{opacity:.6}
+.appt .in{display:-webkit-box;display:flex}
+.appt .tm{width:64px;-webkit-box-flex:0;flex:0 0 auto;background:#E7F4F0;border-radius:12px;text-align:center;padding:8px 0;margin-left:12px}
+.appt .tm b{color:#063A31;font-size:13px}
+.appt .body{-webkit-box-flex:1;flex:1;min-width:0}
+.appt .hd{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between}
+.appt .hd h3{margin:0;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tag{border-radius:12px;padding:2px 9px;font-size:11px;font-weight:700;border:1px solid;white-space:nowrap;margin-right:8px}
+.tag.pending{background:#FEF3E2;color:#B54708;border-color:#F3D9AE}
+.tag.confirmed{background:#E7F6EC;color:#067647;border-color:#BCE3CB}
+.tag.done{background:#F5F7F9;color:#5C6E75;border-color:#E3E8EC}
+.tag.cancelled{background:#FDECEA;color:#B42318;border-color:#F3C9C3}
+.tag.no_show{background:#F5F7F9;color:#5C6E75;border-color:#E3E8EC}
+.appt .ph{font-size:12.5px;color:#5C6E75;margin-top:4px}
+.acts{margin-top:10px}
+.act{display:inline-block;border:1px solid #E3E8EC;background:#fff;border-radius:9px;padding:4px 10px;font-size:12px;font-weight:700;color:#5C6E75;margin-left:6px;margin-top:6px}
+.act.ok{background:#E7F6EC;border-color:#BCE3CB;color:#067647}
+.act.bad{color:#B42318;border-color:#F3C9C3}
+.note{font-size:11.5px;color:#5C6E75;text-align:center;margin-top:22px}
+.warn{background:#FEF3E2;color:#B54708;border:1px solid #F3D9AE;border-radius:14px;padding:10px 14px;font-size:12.5px;font-weight:700;margin-top:12px}
+.hintbox{border:1px dashed #E3E8EC;background:#F5F7F9;border-radius:12px;padding:9px 12px;font-size:12px;color:#5C6E75;margin-top:16px}
+.fixedbar{position:fixed;right:0;left:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid #E3E8EC;padding:10px 16px 60px}
+.fixedbar .in{max-width:520px;margin:0 auto}
+.loading{text-align:center;color:#5C6E75;padding:30px 0}
+
+</style>
+</head>
+<body>
+<div class="wrap dash">
+<div class="top">
+<div class="brand"><span class="logo">+</span><b>ClinicFlow</b></div>
+<span class="demo">نسخة تجريبية</span>
+</div>
+<div id="login" style="display:none">
+<div class="card">
+<h1 style="margin:0;font-size:21px">لوحة الدكتور</h1>
+<p class="hint">ادخل بكود العيادة والباسورد.</p>
+<label for="slug">كود العيادة</label>
+<input id="slug" type="text" readonly style="background:#F5F7F9;color:#5C6E75">
+<label for="pw">الباسورد</label>
+<input id="pw" type="password" placeholder="••••••" onkeydown="if(event.keyCode===13){CFD.login()}">
+<div class="err" id="loginErr" style="display:none">الكود أو الباسورد غلط.</div>
+<button class="btn p full" style="margin-top:14px" onclick="CFD.login()">دخول</button>
+<div class="hintbox">بيانات الدخول التجريبية: <span dir="ltr">smile / demo1234</span></div>
+</div>
+</div>
+<div id="dash" style="display:none">
+<div style="display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;-webkit-box-align:start;align-items:flex-start">
+<div><b id="clinicName" style="font-size:18px"></b><div id="doctorName" style="color:#0E7C66;font-size:12.5px;font-weight:700;margin-top:2px"></div></div>
+<button class="act" onclick="CFD.logout()">خروج</button>
+</div>
+<div class="datebar">
+<button class="nav" onclick="CFD.moveDay(-1)">&#8250;</button>
+<div class="mid" id="dateBox"></div>
+<button class="nav" onclick="CFD.moveDay(1)">&#8249;</button>
+</div>
+<div class="stats" id="stats"></div>
+<div class="warn" id="closedNote" style="display:none">اليوم ده مقفول — المرضى مش هيقدروا يحجزوا فيه.</div>
+<div style="display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;-webkit-box-align:center;align-items:center;margin-top:18px">
+<h2 class="sec" style="margin:0">مواعيد اليوم</h2>
+<button class="act" id="dayBtn" onclick="CFD.toggleDay()">إغلاق اليوم</button>
+</div>
+<div id="list"></div>
+</div>
+<p class="note">نسخة تجريبية للعرض — البيانات محفوظة على المتصفح بس.</p>
+</div>
+<div class="fixedbar"><div class="in"><button class="btn p full" onclick="CFD.openAdd()">+ إضافة ميعاد</button></div></div>
+<div id="mask" class="mask" style="display:none" onclick="CFD.closeAdd()"></div>
+<div id="sheet" class="sheet" style="display:none">
+<div class="grab"></div>
+<h3>إضافة ميعاد يدوي</h3>
+<p class="hint">للمرضى اللي بيحجزوا بالتليفون.</p>
+<label for="addTime">الميعاد</label>
+<select id="addTime"></select>
+<label for="addName">الاسم</label>
+<input id="addName" type="text">
+<label for="addPhone">رقم الموبايل</label>
+<input id="addPhone" type="tel" placeholder="01xxxxxxxxx">
+<div class="err" id="addErr" style="display:none"></div>
+<div class="row">
+<button class="btn g" onclick="CFD.closeAdd()">رجوع</button>
+<button class="btn p" onclick="CFD.saveAdd()">حفظ</button>
+</div>
+</div>
+<script>
+var CF = (function () {
+  var KEY = 'cf_plain_v1';
+  var ARD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var ARS = ['حد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
+  var ARM = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function addDays(s, n) { var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dow(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
+  function toMin(t) { var a = t.split(':'); return (+a[0]) * 60 + (+a[1]); }
+  function hhmm(m) { return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  function fmtTime(t) { var a = t.split(':'); var h = +a[0]; var s = h < 12 ? 'ص' : 'م'; h = h % 12; if (h === 0) h = 12; return h + ':' + a[1] + ' ' + s; }
+  function dayNum(s) { return +(s.split('-')[2]); }
+  function monName(s) { return ARM[+(s.split('-')[1]) - 1]; }
+  function fmtDate(s) { return ARD[dow(s)] + ' ' + dayNum(s) + ' ' + monName(s); }
+
+  var HOURS = {
+    '0': [{ f: '10:00', t: '14:00' }, { f: '17:00', t: '21:00' }],
+    '1': [{ f: '10:00', t: '14:00' }, { f: '17:00', t: '21:00' }],
+    '2': [{ f: '10:00', t: '14:00' }, { f: '17:00', t: '21:00' }],
+    '3': [{ f: '10:00', t: '14:00' }, { f: '17:00', t: '21:00' }],
+    '4': [{ f: '10:00', t: '14:00' }, { f: '17:00', t: '21:00' }],
+    '5': [],
+    '6': [{ f: '10:00', t: '14:00' }]
+  };
+
+  function seed() {
+    var t = today(), tm = addDays(t, 1);
+    return {
+      clinics: [
+        { slug: 'smile', name: 'عيادة سمايل لطب الأسنان', doctor: 'د. سلمى فؤاد', spec: 'طب وتجميل الأسنان', addr: '١٢ شارع مصطفى النحاس، مدينة نصر، القاهرة', phone: '0224718899', wa: '201043133649', slot: 20, hours: HOURS },
+        { slug: 'noor', name: 'عيادة النور للباطنة', doctor: 'د. كريم عادل', spec: 'الباطنة العامة', addr: '٨ شارع شهاب، المهندسين، الجيزة', phone: '0233456677', wa: '201043133649', slot: 15, hours: HOURS }
+      ],
+      passwords: { smile: 'demo1234', noor: 'demo1234' },
+      appts: [
+        { id: 'a1', clinic: 'smile', date: t, time: '10:00', name: 'منى عبد الرحمن', phone: '01001234567', note: '', status: 'confirmed', src: 'online', code: 'DEMO01' },
+        { id: 'a2', clinic: 'smile', date: t, time: '10:20', name: 'يوسف شعبان', phone: '01122334455', note: 'متابعة', status: 'pending', src: 'online', code: 'DEMO02' },
+        { id: 'a3', clinic: 'smile', date: t, time: '10:40', name: 'هبة مصطفى', phone: '01233445566', note: '', status: 'confirmed', src: 'manual', code: 'DEMO03' },
+        { id: 'a4', clinic: 'smile', date: t, time: '11:00', name: 'عمر فتحي', phone: '01099887766', note: '', status: 'pending', src: 'online', code: 'DEMO04' },
+        { id: 'a5', clinic: 'smile', date: tm, time: '17:00', name: 'سارة إبراهيم', phone: '01055667788', note: '', status: 'pending', src: 'online', code: 'DEMO05' },
+        { id: 'a6', clinic: 'smile', date: tm, time: '17:20', name: 'خالد منصور', phone: '01066778899', note: '', status: 'confirmed', src: 'online', code: 'DEMO06' }
+      ],
+      closed: [],
+      session: ''
+    };
+  }
+
+  function load() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(KEY); } catch (e) { raw = null; }
+    if (raw) { try { return JSON.parse(raw); } catch (e2) {} }
+    var s = seed();
+    save(s);
+    return s;
+  }
+  function save(s) { try { window.localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function clinic(s, slug) { for (var i = 0; i < s.clinics.length; i++) { if (s.clinics[i].slug === slug) return s.clinics[i]; } return null; }
+  function isClosed(s, slug, date) { for (var i = 0; i < s.closed.length; i++) { if (s.closed[i] === slug + '|' + date) return true; } return false; }
+
+  function baseSlots(c, date) {
+    if (!c) return [];
+    var periods = c.hours['' + dow(date)];
+    if (!periods || !periods.length) return [];
+    var out = [], i, j, step = c.slot;
+    for (i = 0; i < periods.length; i++) {
+      for (j = toMin(periods[i].f); j + step <= toMin(periods[i].t); j += step) out.push(hhmm(j));
+    }
+    return out;
+  }
+
+  function freeSlots(s, c, date) {
+    if (!c) return [];
+    if (isClosed(s, c.slug, date)) return [];
+    var base = baseSlots(c, date), out = [], i, k;
+    var t = today(), nm = nowMin();
+    for (i = 0; i < base.length; i++) {
+      var taken = false;
+      for (k = 0; k < s.appts.length; k++) {
+        var a = s.appts[k];
+        if (a.clinic === c.slug && a.date === date && a.time === base[i] && a.status !== 'cancelled') { taken = true; break; }
+      }
+      if (taken) continue;
+      if (date < t) continue;
+      if (date === t && toMin(base[i]) <= nm) continue;
+      out.push(base[i]);
+    }
+    return out;
+  }
+
+  function byCode(s, slug, code) {
+    for (var i = 0; i < s.appts.length; i++) {
+      if (s.appts[i].clinic === slug && s.appts[i].code === code) return s.appts[i];
+    }
+    return null;
+  }
+
+  function validName(n) { n = (n || '').replace(/^\s+|\s+$/g, ''); return n.length >= 3 && n.length <= 60; }
+  function normPhone(p) { return (p || '').replace(/[\s\-()]/g, ''); }
+  function validPhone(p) { return /^01[0125][0-9]{8}$/.test(normPhone(p)); }
+  function randCode() {
+    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', o = '', i;
+    for (i = 0; i < 6; i++) o += abc.charAt(Math.floor(Math.random() * abc.length));
+    return o;
+  }
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  return {
+    KEY: KEY, load: load, save: save, seed: seed, clinic: clinic, freeSlots: freeSlots, byCode: byCode,
+    today: today, addDays: addDays, dow: dow, fmtTime: fmtTime, fmtDate: fmtDate, dayNum: dayNum,
+    monName: monName, dowName: function (i) { return ARS[i]; }, dowFull: function (i) { return ARD[i]; },
+    validName: validName, validPhone: validPhone, normPhone: normPhone, randCode: randCode, esc: esc,
+    isClosed: isClosed, toMin: toMin
+  };
+})();
+
+var CFD = (function () {
+  var s = CF.load();
+  var m = window.location.search.match(/[?&]c=([^&]+)/);
+  var slug = m ? decodeURIComponent(m[1]) : 'smile';
+  var c = CF.clinic(s, slug);
+  var state = { date: CF.today(), logged: s.session === slug };
+
+  function $(id) { return document.getElementById(id); }
+  var TAGS = { pending: 'في الانتظار', confirmed: 'مؤكد', done: 'تم', cancelled: 'ملغي', no_show: 'ماجاش' };
+
+  function list() {
+    var out = [], i;
+    for (i = 0; i < s.appts.length; i++) {
+      if (s.appts[i].clinic === slug && s.appts[i].date === state.date) out.push(s.appts[i]);
+    }
+    out.sort(function (a, b) { return a.time < b.time ? -1 : 1; });
+    return out;
+  }
+
+  function renderLogin() {
+    $('login').style.display = 'block';
+    $('dash').style.display = 'none';
+  }
+
+  function renderDash() {
+    $('login').style.display = 'none';
+    $('dash').style.display = 'block';
+    $('clinicName').innerHTML = CF.esc(c.name);
+    $('doctorName').innerHTML = CF.esc(c.doctor);
+    renderDate();
+    renderList();
+  }
+
+  function renderDate() {
+    var isToday = state.date === CF.today();
+    $('dateBox').innerHTML = '<b>' + CF.fmtDate(state.date) + '</b>' + (isToday ? '<small>النهاردة</small>' : '');
+  }
+
+  function renderList() {
+    var a = list(), i;
+    var total = 0, conf = 0, pend = 0;
+    for (i = 0; i < a.length; i++) {
+      if (a[i].status !== 'cancelled') total++;
+      if (a[i].status === 'confirmed') conf++;
+      if (a[i].status === 'pending') pend++;
+    }
+    $('stats').innerHTML =
+      '<div class="stat"><b>' + total + '</b><span>إجمالي</span></div>' +
+      '<div class="stat"><b style="color:#067647">' + conf + '</b><span>مؤكد</span></div>' +
+      '<div class="stat"><b style="color:#B54708">' + pend + '</b><span>في الانتظار</span></div>';
+
+    $('closedNote').style.display = CF.isClosed(s, slug, state.date) ? 'block' : 'none';
+    $('dayBtn').innerHTML = CF.isClosed(s, slug, state.date) ? 'فتح اليوم' : 'إغلاق اليوم';
+
+    if (!a.length) {
+      $('list').innerHTML = '<div class="card empty"><b>مفيش مواعيد في اليوم ده</b><span>أول ما مريض يحجز من اللينك، هيظهر هنا.</span></div>';
+      return;
+    }
+    var h = '';
+    for (i = 0; i < a.length; i++) {
+      var x = a[i];
+      var acts = '';
+      if (x.status === 'pending') acts += '<button class="act ok" onclick="CFD.setStatus(\'' + x.id + '\',\'confirmed\')">تأكيد</button>';
+      if (x.status !== 'done' && x.status !== 'cancelled') acts += '<button class="act" onclick="CFD.setStatus(\'' + x.id + '\',\'done\')">تم</button>';
+      if (x.status !== 'cancelled') acts += '<button class="act bad" onclick="CFD.setStatus(\'' + x.id + '\',\'cancelled\')">إلغاء</button>';
+      acts += '<a class="act" href="https://wa.me/20' + CF.esc(x.phone.replace(/^0/, '')) + '">واتساب</a>';
+      h += '<div class="appt' + (x.status === 'cancelled' ? ' dim' : '') + '"><div class="in">' +
+        '<div class="tm"><b>' + CF.fmtTime(x.time) + '</b></div>' +
+        '<div class="body"><div class="hd"><h3>' + CF.esc(x.name) + '</h3><span class="tag ' + x.status + '">' + TAGS[x.status] + '</span></div>' +
+        '<div class="ph"><a href="tel:' + CF.esc(x.phone) + '">' + CF.esc(x.phone) + '</a>' + (x.note ? ' · ' + CF.esc(x.note) : '') + (x.src === 'manual' ? ' · يدوي' : '') + '</div>' +
+        '<div class="acts">' + acts + '</div></div></div></div>';
+    }
+    $('list').innerHTML = h;
+  }
+
+  function login() {
+    var p = $('pw').value;
+    if (s.passwords[slug] && s.passwords[slug] === p) {
+      s.session = slug; CF.save(s);
+      state.logged = true; $('loginErr').style.display = 'none';
+      renderDash();
+    } else {
+      $('loginErr').style.display = 'block';
+    }
+  }
+  function logout() { s.session = ''; CF.save(s); state.logged = false; renderLogin(); }
+
+  function moveDay(n) { state.date = CF.addDays(state.date, n); renderDash(); }
+  function today() { state.date = CF.today(); renderDash(); }
+
+  function setStatus(id, st) {
+    var i;
+    for (i = 0; i < s.appts.length; i++) { if (s.appts[i].id === id) s.appts[i].status = st; }
+    CF.save(s); renderList();
+  }
+
+  function toggleDay() {
+    var key = slug + '|' + state.date, i, found = -1;
+    for (i = 0; i < s.closed.length; i++) { if (s.closed[i] === key) found = i; }
+    if (found >= 0) s.closed.splice(found, 1); else s.closed.push(key);
+    CF.save(s); renderList();
+  }
+
+  function openAdd() {
+    var slots = CF.freeSlots(s, c, state.date);
+    if (!slots.length) { alert('مفيش مواعيد فاضية في اليوم ده.'); return; }
+    var opts = '', i;
+    for (i = 0; i < slots.length; i++) opts += '<option value="' + slots[i] + '">' + CF.fmtTime(slots[i]) + '</option>';
+    $('addTime').innerHTML = opts;
+    $('addErr').style.display = 'none';
+    $('mask').style.display = 'block'; $('sheet').style.display = 'block';
+  }
+  function closeAdd() { $('mask').style.display = 'none'; $('sheet').style.display = 'none'; }
+
+  function saveAdd() {
+    var t = $('addTime').value, n = $('addName').value, p = $('addPhone').value, e = $('addErr');
+    if (!CF.validName(n)) { e.innerHTML = 'اكتب الاسم كامل.'; e.style.display = 'block'; return; }
+    if (!CF.validPhone(p)) { e.innerHTML = 'رقم الموبايل مش صح.'; e.style.display = 'block'; return; }
+    var slots = CF.freeSlots(s, c, state.date), ok = false, i;
+    for (i = 0; i < slots.length; i++) { if (slots[i] === t) ok = true; }
+    if (!ok) { e.innerHTML = 'الميعاد مش متاح.'; e.style.display = 'block'; return; }
+    s.appts.push({ id: 'a' + (new Date().getTime()), clinic: slug, date: state.date, time: t, name: n, phone: CF.normPhone(p), note: '', status: 'pending', src: 'manual', code: CF.randCode() });
+    CF.save(s);
+    closeAdd();
+    $('addName').value = ''; $('addPhone').value = '';
+    renderList();
+  }
+
+  if (!c) { $('login').innerHTML = '<div class="card empty"><b>العيادة مش موجودة</b></div>'; }
+  else if (state.logged) renderDash();
+  else { $('slug').value = slug; renderLogin(); }
+
+  return { login: login, logout: logout, moveDay: moveDay, today: today, setStatus: setStatus, toggleDay: toggleDay, openAdd: openAdd, closeAdd: closeAdd, saveAdd: saveAdd };
+})();
+
+</script>
+</body>
+</html>
